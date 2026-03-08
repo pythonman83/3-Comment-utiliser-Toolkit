@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+
+<!-- ENCODAGE -->
+<meta charset="UTF-8">
+<!-- VIEWPORT -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO -->
+<meta name="description" content="Cahier des charges du projet pédagogique Blockchain Developer Toolkit. Application HTML, CSS et JavaScript pour comprendre les outils fondamentaux du développement blockchain.">
+<meta name="keywords" content="blockchain, ethereum, web3, javascript, cryptographie, sha256, keccak, smart contract">
+<meta name="author" content="Jean-Claude Lugo">
+<meta name="robots" content="index, follow">
+
+<!-- CANONICAL -->
+<link rel="canonical" href="https://example.com/blockchain-dev-toolkit">
+
+<!-- THEME COLOR -->
+<meta name="theme-color" content="#0a1628">
+
+<!-- OPEN GRAPH -->
+<meta property="og:title" content="Blockchain Developer Toolkit">
+<meta property="og:description" content="Projet pédagogique pour comprendre les outils du développement blockchain.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+
+<!-- TWITTER -->
+<meta name="twitter:card" content="summary">
+
+<!-- FAVICON INLINE (aucune erreur console) -->
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<circle cx='50' cy='50' r='50' fill='%230a1628'/>
+<text x='50' y='58' font-size='42' text-anchor='middle' fill='%23f59e0b'>⛓</text>
+</svg>">
+
+<!-- PRECONNECT POUR PERFORMANCE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+<!-- CSS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+integrity=""
+crossorigin="anonymous">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+integrity=""
+crossorigin="anonymous">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+rel="stylesheet">
+
+<!-- Favicons -->
+<link rel="icon" href="images/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="images/favicon.png">
+
+<!-- OPTIMISATION RENDU TEXTE -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- SECURITE -->
+<meta http-equiv="Content-Security-Policy"
+content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';">
+
+<!-- TITRE -->
+<title>Mode d'emploi — Blockchain Developer Toolkit · MODE 83</title>
+
+<style>
+/* ══════════════════════════════════════════
+   VARIABLES
+══════════════════════════════════════════ */
+:root {
+  --ink:        #111827;
+  --ink-mid:    #374151;
+  --ink-soft:   #6b7280;
+  --paper:      #f9f7f4;
+  --paper-dark: #f0ede8;
+  --paper-card: #ffffff;
+  --rule:       #e5e0d8;
+
+  --teal:       #0d9488;
+  --teal-lt:    #5eead4;
+  --teal-pale:  #ccfbf1;
+  --teal-deep:  #042f2e;
+
+  --gold:       #b45309;
+  --gold-lt:    #d97706;
+  --gold-pale:  #fef3c7;
+
+  --red:        #be123c;
+  --green:      #15803d;
+  --blue:       #1d4ed8;
+  --purple:     #7c3aed;
+
+  --sidebar-w:  280px;
+
+  --ff-display: 'Syne', sans-serif;
+  --ff-body:    'Source Serif 4', Georgia, serif;
+  --ff-mono:    'JetBrains Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════════ */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--teal-deep);
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+.sidebar-brand {
+  padding: 1.8rem 1.5rem 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-logo {
+  font-family: var(--ff-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--teal-lt);
+  letter-spacing: 1px;
+  line-height: 1.3;
+  display: block;
+  text-decoration: none;
+}
+
+.sidebar-tagline {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: var(--paper-dark);
+  display: block;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.sidebar-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--paper-dark);
+  text-transform: uppercase;
+  padding: 1.2rem 1.5rem 0.5rem;
+  display: block;
+}
+
+.sidebar-nav { list-style: none; padding: 0 0.6rem; margin: 0; }
+
+.sidebar-nav li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--paper-dark);
+  font-family: var(--ff-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  margin-bottom: 2px;
+}
+
+.sidebar-nav li a:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--teal-lt);
+}
+
+.sidebar-nav li a.active {
+  background: rgba(94,234,212,0.1);
+  color: var(--teal-lt);
+  border-left: 2px solid var(--teal-lt);
+}
+
+.sidebar-nav li a .nav-num {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: var(--paper-dark);
+  opacity: 0.6;
+  min-width: 18px;
+}
+
+.sidebar-nav li a i {
+  font-size: 0.8rem;
+  min-width: 16px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: var(--paper-dark);
+  letter-spacing: 1px;
+}
+
+/* ══════════════════════════════════════════
+   MAIN CONTENT
+══════════════════════════════════════════ */
+.main-wrap {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.doc-hero {
+  background: var(--teal-deep);
+  padding: 5rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.doc-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(94,234,212,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94,234,212,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.doc-hero::after {
+  content: 'MODE D\'EMPLOI';
+  position: absolute;
+  right: 2rem; bottom: -1rem;
+  font-family: var(--ff-display);
+  font-size: 8rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.03);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 700px; }
+
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  letter-spacing: 4px;
+  color: var(--teal-lt);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--teal-lt);
+  display: block;
+}
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+
+.hero-title span { color: var(--teal-lt); }
+
+.hero-desc {
+  font-family: var(--ff-body);
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-stat-val {
+  font-family: var(--ff-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--teal-lt);
+  display: block;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: var(--paper-dark);
+  text-transform: uppercase;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════════════════
+   CONTENT AREA
+══════════════════════════════════════════ */
+.content-area {
+  max-width: 820px;
+  padding: 4rem;
+}
+
+/* ══════════════════════════════════════════
+   TOOL SECTIONS
+══════════════════════════════════════════ */
+.tool-section {
+  margin-bottom: 6rem;
+  scroll-margin-top: 2rem;
+}
+
+.tool-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.tool-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 12px;
+  background: var(--teal-deep);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal-lt);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(4,47,46,0.2);
+}
+
+.tool-num {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  color: var(--teal);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.tool-name {
+  font-family: var(--ff-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+/* ══════════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════════ */
+.tool-intro {
+  font-size: 1.08rem;
+  color: var(--ink-mid);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.body-p {
+  font-size: 0.97rem;
+  color: var(--ink-mid);
+  line-height: 1.85;
+  margin-bottom: 1rem;
+}
+
+.step-title {
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2rem 0 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-num-badge {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--teal-deep);
+  color: var(--teal-lt);
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════
+   STEPS FLOW
+══════════════════════════════════════════ */
+.steps-flow {
+  border-left: 2px solid var(--rule);
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.step-item {
+  position: relative;
+  margin-bottom: 1.8rem;
+}
+
+.step-item::before {
+  content: '';
+  position: absolute;
+  left: -1.9rem; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 2px var(--teal);
+}
+
+.step-item-title {
+  font-family: var(--ff-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-n {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.step-item-desc {
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════
+   EXAMPLE BOXES
+══════════════════════════════════════════ */
+.example-box {
+  background: var(--teal-deep);
+  border-radius: 10px;
+  padding: 1.5rem 1.8rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.example-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--teal-lt);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.example-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(94,234,212,0.2);
+}
+
+.example-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--ff-mono);
+  font-size: 0.82rem;
+}
+
+.ex-key {
+  color: rgba(255,255,255,0.35);
+  min-width: 100px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  padding-top: 1px;
+}
+
+.ex-val {
+  color: var(--teal-lt);
+  word-break: break-all;
+}
+
+.ex-val.gold { color: #fbbf24; }
+.ex-val.white { color: rgba(255,255,255,0.85); }
+.ex-val.green { color: #34d399; }
+.ex-val.pink { color: #f9a8d4; }
+
+/* ══════════════════════════════════════════
+   CODE BLOCKS
+══════════════════════════════════════════ */
+pre {
+  background: #0f1923;
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid rgba(94,234,212,0.12);
+}
+
+pre code {
+  font-family: var(--ff-mono) !important;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.7;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+code {
+  font-family: var(--ff-mono);
+  font-size: 0.85em;
+  background: rgba(13,148,136,0.08);
+  color: var(--teal);
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(13,148,136,0.15);
+}
+
+/* ══════════════════════════════════════════
+   CALLOUT BOXES
+══════════════════════════════════════════ */
+.callout {
+  border-left: 3px solid;
+  padding: 0.9rem 1.3rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.callout-tip   { border-color: var(--teal); background: rgba(13,148,136,0.06); color: #134e4a; }
+.callout-warn  { border-color: var(--gold-lt); background: var(--gold-pale); color: #78350f; }
+.callout-info  { border-color: var(--blue); background: #eff6ff; color: #1e3a8a; }
+.callout-error { border-color: var(--red); background: #fff1f2; color: #881337; }
+
+.callout strong { font-weight: 700; }
+
+/* ══════════════════════════════════════════
+   FEATURE GRID
+══════════════════════════════════════════ */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.feature-card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.2rem;
+  transition: all 0.2s;
+}
+
+.feature-card:hover {
+  border-color: rgba(13,148,136,0.3);
+  box-shadow: 0 4px 16px rgba(13,148,136,0.08);
+}
+
+.feature-icon {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.feature-name {
+  font-family: var(--ff-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.feature-desc {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════
+   INLINE TABLE
+══════════════════════════════════════════ */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 1.5rem 0;
+  background: var(--paper-card);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+
+.data-table th {
+  background: var(--teal-deep);
+  color: rgba(255,255,255,0.75);
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.65rem 1rem;
+  text-align: left;
+}
+
+.data-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-mid);
+  vertical-align: top;
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+.data-table td:first-child { font-weight: 600; color: var(--ink); }
+
+/* ══════════════════════════════════════════
+   INTERFACE MOCKUP
+══════════════════════════════════════════ */
+.ui-mockup {
+  background: #0a1628;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  border: 1px solid rgba(94,234,212,0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.ui-mockup-bar {
+  background: rgba(255,255,255,0.04);
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.ui-dot { width: 10px; height: 10px; border-radius: 50%; }
+.ui-dot-r { background: #ff5f57; }
+.ui-dot-y { background: #febc2e; }
+.ui-dot-g { background: #28c840; }
+
+.ui-tab-bar {
+  display: flex;
+  gap: 3px;
+  padding: 0 1rem;
+  margin-left: 1rem;
+}
+
+.ui-tab {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  padding: 3px 10px;
+  border-radius: 3px 3px 0 0;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1px;
+}
+
+.ui-tab.active {
+  background: rgba(94,234,212,0.12);
+  color: var(--teal-lt);
+}
+
+.ui-body {
+  padding: 1.2rem 1.4rem;
+  font-family: var(--ff-mono);
+  font-size: 0.78rem;
+}
+
+.ui-label {
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 5px;
+  margin-top: 10px;
+}
+
+.ui-field {
+  background: rgba(0,245,255,0.04);
+  border: 1px solid rgba(0,245,255,0.15);
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: rgba(255,255,255,0.7);
+  font-family: var(--ff-mono);
+  font-size: 0.78rem;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.ui-output {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(94,234,212,0.2);
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: #5eead4;
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.ui-btn-row { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+
+.ui-btn {
+  background: transparent;
+  border: 1px solid rgba(0,245,255,0.35);
+  color: var(--teal-lt);
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  padding: 4px 12px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+.ui-btn.gold  { border-color: rgba(251,191,36,0.4); color: #fbbf24; }
+.ui-btn.green { border-color: rgba(52,211,153,0.4); color: #34d399; }
+.ui-btn.red   { border-color: rgba(248,113,113,0.4); color: #f87171; }
+
+.ui-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ══════════════════════════════════════════
+   ALGO DIAGRAM
+══════════════════════════════════════════ */
+.algo-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 1.5rem 0;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.2rem;
+  overflow-x: auto;
+}
+
+.algo-step {
+  text-align: center;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.algo-box {
+  background: var(--teal-deep);
+  color: var(--teal-lt);
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  padding: 8px 14px;
+  border-radius: 6px;
+  display: inline-block;
+  letter-spacing: 1px;
+}
+
+.algo-sub {
+  font-size: 0.65rem;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  font-family: var(--ff-mono);
+}
+
+.algo-arrow {
+  font-size: 1.1rem;
+  color: var(--teal);
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   SECTION DIVIDER
+══════════════════════════════════════════ */
+.section-hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 5rem 0;
+  position: relative;
+}
+
+.section-hr::after {
+  content: '⬡';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 0 12px;
+  color: var(--rule);
+  font-size: 1rem;
+}
+
+/* ══════════════════════════════════════════
+   PRINT & MOBILE
+══════════════════════════════════════════ */
+.print-btn {
+  position: fixed;
+  bottom: 1.5rem; right: 1.5rem;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.6rem 1.3rem;
+  font-family: var(--ff-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 20px rgba(13,148,136,0.4);
+  transition: all 0.2s;
+  z-index: 999;
+  letter-spacing: 0.5px;
+}
+.print-btn:hover { background: #0f766e; transform: translateY(-2px); }
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .main-wrap { margin-left: 0; }
+  .content-area { padding: 2rem 1.5rem; }
+  .doc-hero { padding: 3rem 1.5rem 2.5rem; }
+}
+
+@media print {
+  .sidebar, .print-btn { display: none !important; }
+  .main-wrap { margin-left: 0; }
+  .content-area { padding: 1rem; }
+  .tool-section { page-break-inside: avoid; }
+}
+
+/* ══════════════════════════════════════════
+   CONCLUSION
+══════════════════════════════════════════ */
+.conclusion-band {
+  background: var(--teal-deep);
+  padding: 4rem;
+  margin-top: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.conclusion-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 80% 50%, rgba(94,234,212,0.08) 0%, transparent 60%);
+}
+
+/* ══════════════════════════════════════════
+   SCROLL PROGRESS
+══════════════════════════════════════════ */
+.progress-bar-top {
+  position: fixed;
+  top: 0; left: var(--sidebar-w); right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 200;
+  transition: transform 0.1s;
+}
+
+/* ══════════════════════════════════════════
+   BACK TO TOP
+══════════════════════════════════════════ */
+.back-top {
+  display: block;
+  text-align: right;
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  color: var(--teal);
+  text-decoration: none;
+  margin-top: -1rem;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.back-top:hover { color: var(--teal-deep); }
+</style>
+
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"TechArticle",
+"name":"Blockchain Developer Toolkit",
+"author":{
+"@type":"Person",
+"name":"Jean-Claude Lugo"
+},
+"datePublished":"2026",
+"inLanguage":"fr"
+}
+</script>
+</head>
+<body>
+
+<!-- BARRE DE PROGRESSION -->
+<div class="progress-bar-top" id="progressBar"></div>
+
+<!-- BOUTON IMPRESSION -->
+<button class="print-btn" onclick="window.print()">
+  <i class="fa fa-print"></i> Imprimer
+</button>
+
+<!-- ═══════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════ -->
+<nav class="sidebar" id="sidebar" role="navigation">
+  <div class="sidebar-brand">
+    <a href="#top" class="sidebar-logo">⛓ BLOCKCHAIN<br>DEV TOOLKIT</a>
+    <span class="sidebar-tagline">Mode d'emploi complet</span>
+  </div>
+
+  <span class="sidebar-label">Navigation</span>
+  <ul class="sidebar-nav">
+    <li><a href="#tool-1" class="nav-link"><span class="nav-num">01</span><i class="fa fa-hashtag"></i>Hash Generator</a></li>
+    <li><a href="#tool-2" class="nav-link"><span class="nav-num">02</span><i class="fab fa-ethereum"></i>Wei / Gwei / ETH</a></li>
+    <li><a href="#tool-3" class="nav-link"><span class="nav-num">03</span><i class="fa fa-wallet"></i>Adresses EVM</a></li>
+    <li><a href="#tool-4" class="nav-link"><span class="nav-num">04</span><i class="fa fa-fire"></i>Calculateur Gas</a></li>
+    <li><a href="#tool-5" class="nav-link"><span class="nav-num">05</span><i class="fa fa-code"></i>Encodage</a></li>
+    <li><a href="#tool-6" class="nav-link"><span class="nav-num">06</span><i class="fa fa-project-diagram"></i>Merkle Tree</a></li>
+    <li><a href="#tool-7" class="nav-link"><span class="nav-num">07</span><i class="fa fa-file-code"></i>ABI Analyzer</a></li>
+    <li><a href="#tool-8" class="nav-link"><span class="nav-num">08</span><i class="fa fa-clock"></i>Timestamp Unix</a></li>
+    <li><a href="#tool-9" class="nav-link"><span class="nav-num">09</span><i class="fa fa-microchip"></i>Opérations Binaires</a></li>
+  </ul>
+
+  <div class="sidebar-footer">MODE 83 · Draguignan · 2026</div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     MAIN
+═══════════════════════════════════════ -->
+<div class="main-wrap" id="top" role="main">
+
+  <!-- HERO -->
+  <div class="doc-hero" role="banner">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">MODE 83 · Formation Développeur blockchain</div>
+      <h1 class="hero-title">Mode d'emploi<br><span>Blockchain Dev Toolkit</span></h1>
+      <p class="hero-desc">Guide complet d'utilisation des 9 outils intégrés. <br> Pour chaque outil : fonctionnement, cas d'usage concrets, exemples pas à pas et conseils de développeur.</p>
+      <div class="hero-stats">
+        <div><span class="hero-stat-val">9</span><span class="hero-stat-label">Outils</span></div>
+        <div><span class="hero-stat-val">100%</span><span class="hero-stat-label">Client-side</span></div>
+        <div><span class="hero-stat-val">0</span><span class="hero-stat-label">Serveur requis</span></div>
+        <div><span class="hero-stat-val">∞</span><span class="hero-stat-label">Utilisations</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-area">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 1 · HASH GENERATOR
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-1">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-hashtag"></i></div>
+        <div>
+          <span class="tool-num">Outil 01</span>
+          <div class="tool-name">Hash Generator</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Un <strong>hash cryptographique</strong> est une empreinte numérique unique et irréversible d'une donnée. <br> C'est le cœur de toute blockchain : <br> chaque bloc contient le hash du bloc précédent, formant une chaîne inviolable. <br> Cet outil vous permet de générer et comparer des hash avec quatre algorithmes différents.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card"><span class="feature-icon">🔐</span><div class="feature-name">SHA-256</div><div class="feature-desc">Algorithme de Bitcoin. <br> Produit 256 bits (64 hex). <br> Via l'API native <code>SubtleCrypto</code> du navigateur.</div></div>
+        <div class="feature-card"><span class="feature-icon">🛡</span><div class="feature-name">SHA-512</div><div class="feature-desc">Version renforcée. <br> Produit 512 bits (128 hex). <br> Idéal pour la signature de documents importants.</div></div>
+        <div class="feature-card"><span class="feature-icon">⟠</span><div class="feature-name">Keccak-256</div><div class="feature-desc">L'algorithme d'Ethereum. Différent de SHA-3 standard. Produit 256 bits. <br> Utilisé pour toutes les adresses.</div></div>
+        <div class="feature-card"><span class="feature-icon">📁</span><div class="feature-name">MD5</div><div class="feature-desc">Rapide mais cryptographiquement obsolète. <br> Utile uniquement pour vérifier l'intégrité de fichiers non-critiques.</div></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">▶</div>Comment l'utiliser, étape par étape</div>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Saisir les données d'entrée</div>
+          <div class="step-item-desc">Dans la grande zone de texte, entrez n'importe quelle chaîne : un mot, une adresse, une transaction JSON, une clé publique. Le champ accepte n'importe quel caractère UTF-8.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Choisir l'algorithme</div>
+          <div class="step-item-desc">Cliquez sur l'un des quatre boutons : <strong>SHA-256</strong> (vert), <strong>SHA-512</strong> (cyan), <strong>Keccak-256</strong> (or, pour Ethereum), <strong>MD5</strong> (violet). Le calcul est quasi-instantané.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">03</span> Lire le résultat</div>
+          <div class="step-item-desc">Le hash s'affiche dans la zone de sortie en notation hexadécimale. Les métadonnées indiquent la longueur (ex. : <em>64 chars · 256 bits</em>) et le temps de calcul en millisecondes.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">04</span> Visualiser le hash</div>
+          <div class="step-item-desc">Le panneau de droite affiche chaque paire de caractères hexadécimaux convertis en couleur HSL unique. Modifiez un seul caractère dans l'entrée et relancez : les couleurs changeront radicalement — c'est l'<em>effet avalanche</em>.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">05</span> Copier le hash</div>
+          <div class="step-item-desc">Le bouton <code>COPY</code> en haut à droite de la zone de sortie copie le hash dans le presse-papiers. Une notification verte confirme la copie.</div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-flask"></i> Exemple concret — Hacher une adresse Ethereum</div>
+        <div class="example-row"><span class="ex-key">ENTRÉE :</span><span class="ex-val white">transfer(address,uint256)</span></div>
+        <div class="example-row"><span class="ex-key">ALGO :</span><span class="ex-val gold">Keccak-256</span></div>
+        <div class="example-row"><span class="ex-key">RÉSULTAT :</span><span class="ex-val">a9059cbb2ab09eb219583f4a59a5d0623ade346d962bcd4e46b11da047c9049b</span></div>
+        <div class="example-row"><span class="ex-key">USAGE :</span><span class="ex-val green">Les 4 premiers octets (a9059cbb) = <br> sélecteur de fonction dans l'ABI</span></div>
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>💡 Astuce développeur :</strong> <br> Le Keccak-256 de la signature d'une fonction Solidity donne son <em>sélecteur de 4 octets</em>. <br> C'est exactement ce que l'EVM utilise pour savoir quelle fonction appeler dans un contrat. <br> Testez avec <code>transfer(address,uint256)</code> → vous obtiendrez <code>a9059cbb</code>.
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>⚠ Ne pas confondre :</strong> <br> Keccak-256 (utilisé par Ethereum) et SHA3-256 (standard NIST) ne sont <em>pas</em> identiques, bien qu'ils partagent la même base. <br> Ethereum utilise la version originale du concours NIST, avant standardisation. Les résultats sont différents pour la même entrée.
+      </div>
+
+      <div class="callout callout-info">
+        <strong>🔬 Effet avalanche :</strong> <br> Modifiez un seul caractère dans l'entrée (ex. : majuscule → minuscule) et relancez le hash. <br> Le résultat change complètement. <br> C'est une propriété fondamentale des fonctions de hachage sécurisées : aucune corrélation entre l'entrée et la sortie n'est détectable.
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 2 · CONVERTISSEUR ETH
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-2">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fab fa-ethereum"></i></div>
+        <div>
+          <span class="tool-num">Outil 02</span>
+          <div class="tool-name">Convertisseur Wei / Gwei / ETH</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Ethereum ne connaît qu'une seule unité de compte interne : le <strong>Wei</strong>. Tout — prix du gas, valeurs de transactions, balances — est exprimé en Wei dans le code. Ce convertisseur vous évite les erreurs de calcul qui coûtent des millions (oui, cela arrive).</p>
+
+      <div class="algo-flow">
+        <div class="algo-step"><div class="algo-box">WEI</div><div class="algo-sub">Unité de base</div></div>
+        <div class="algo-arrow">÷ 10⁹ →</div>
+        <div class="algo-step"><div class="algo-box">GWEI</div><div class="algo-sub">Gas price</div></div>
+        <div class="algo-arrow">÷ 10⁹ →</div>
+        <div class="algo-step"><div class="algo-box">ETH</div><div class="algo-sub">Affichage utilisateur</div></div>
+        <div class="algo-arrow">× prix →</div>
+        <div class="algo-step"><div class="algo-box">USD/EUR</div><div class="algo-sub">Fiat</div></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">▶</div>Comment l'utiliser</div>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Saisir dans n'importe quel champ</div>
+          <div class="step-item-desc">Les trois champs (ETH, Gwei, Wei) sont liés en temps réel. Tapez dans n'importe lequel — les deux autres se mettent à jour automatiquement à chaque frappe.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Lire les équivalences fiat</div>
+          <div class="step-item-desc">Trois blocs affichent la valeur convertie en USD, EUR et Satoshi (unité de base Bitcoin) selon un prix ETH paramétré statiquement. Ces valeurs sont indicatives et basées sur un cours de référence.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">03</span> Utiliser les raccourcis</div>
+          <div class="step-item-desc">Les boutons <code>1 ETH</code>, <code>0.1 ETH</code>, <code>0.01 ETH</code> remplissent automatiquement tous les champs pour les montants courants.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">04</span> Consulter la table de référence</div>
+          <div class="step-item-desc">Le tableau en bas du panneau liste toutes les unités Ethereum avec leur valeur exacte en Wei et leur usage courant. À mémoriser absolument.</div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-flask"></i> Exemples de conversions fréquentes</div>
+        <div class="example-row"><span class="ex-key">1 ETH</span><span class="ex-val">= 1 000 000 000 Gwei = 1 000 000 000 000 000 000 Wei</span></div>
+        <div class="example-row"><span class="ex-key">20 Gwei</span><span class="ex-val gold">= prix gas typique (réseau peu chargé)</span></div>
+        <div class="example-row"><span class="ex-key">21 000 × 20 Gwei</span><span class="ex-val">= 420 000 Gwei = 0.00042 ETH (frais transfert ETH)</span></div>
+        <div class="example-row"><span class="ex-key">1 Szabo</span><span class="ex-val green">= 10¹² Wei = 0.000001 ETH (micro-paiements)</span></div>
+        <div class="example-row"><span class="ex-key">1 Finney</span><span class="ex-val pink">= 10¹⁵ Wei = 0.001 ETH</span></div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Unité</th><th>Valeur en Wei</th><th>Valeur en ETH</th><th>Usage courant</th></tr></thead>
+        <tbody>
+          <tr><td>Wei</td><td>1</td><td>10⁻¹⁸ ETH</td><td>Calculs internes EVM</td></tr>
+          <tr><td>Gwei (Shannon)</td><td>10⁹</td><td>10⁻⁹ ETH</td><td>Prix du gas dans MetaMask</td></tr>
+          <tr><td>Szabo</td><td>10¹²</td><td>10⁻⁶ ETH</td><td>Micro-transactions DeFi</td></tr>
+          <tr><td>Finney</td><td>10¹⁵</td><td>10⁻³ ETH</td><td>Montants de référence</td></tr>
+          <tr><td>Ether</td><td>10¹⁸</td><td>1 ETH</td><td>Affichage utilisateur final</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-warn">
+        <strong>⚠ Erreur classique de débutant :</strong> <br> Envoyer <code>1</code> au lieu de <code>1000000000000000000</code> dans un contrat qui attend des Wei. <br> Résultat : vous envoyez 0.000000000000000001 ETH. Utilisez toujours ce convertisseur avant d'écrire des valeurs en dur dans un script de déploiement.
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>💡 Dans Solidity :</strong> <br> Les unités <code>ether</code>, <code>gwei</code>, <code>wei</code> sont des mots-clés natifs. <code>1 ether</code> = <code>1e18</code>. <br> Mais dans vos scripts JavaScript/ethers.js, vous devrez convertir manuellement <br> — d'où l'utilité de cet outil.
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 3 · ADRESSES EVM
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-3">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-wallet"></i></div>
+        <div>
+          <span class="tool-num">Outil 03</span>
+          <div class="tool-name">Validateur d'adresses EVM</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Une adresse Ethereum est une chaîne de <strong>20 octets</strong> (160 bits) représentée en hexadécimal, précédée de <code>0x</code>. <br> Cet outil réunit quatre fonctionnalités essentielles pour travailler avec les adresses au quotidien.</p>
+
+      <div class="step-title"><div class="step-num-badge">1</div>Validation de format</div>
+      <p class="body-p">Copiez-collez n'importe quelle adresse dans le premier champ. L'outil vérifie en temps réel que :</p>
+      <ul style="font-size:0.9rem;color:var(--ink-mid);padding-left:1.5rem;margin-bottom:1rem;line-height:2;">
+        <li>Elle commence par <code>0x</code></li>
+        <li>Elle contient exactement <strong>40 caractères hexadécimaux</strong> (0-9, a-f, A-F)</li>
+        <li>Son checksum EIP-55 est correct (si elle est déjà checksumée)</li>
+      </ul>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-check-circle"></i> Exemples de formats</div>
+        <div class="example-row"><span class="ex-key">✓ VALIDE :</span><span class="ex-val green">0x742d35Cc6634C0532925a3b8D4C9C2e8f3e02B4A</span></div>
+        <div class="example-row"><span class="ex-key">✓ VALIDE :</span><span class="ex-val green">0x742d35cc6634c0532925a3b8d4c9c2e8f3e02b4a (minuscules, pas de checksum)</span></div>
+        <div class="example-row"><span class="ex-key">✗ INVALIDE :</span><span class="ex-val pink">0x742d35Cc (trop court — seulement 8 chars)</span></div>
+        <div class="example-row"><span class="ex-key">✗ INVALIDE :</span><span class="ex-val pink">742d35Cc6634C0532925a3b8D4C9C2e8f3e02B4A (pas de préfixe 0x)</span></div>
+        <div class="example-row"><span class="ex-key">✗ INVALIDE :</span><span class="ex-val pink">0x742d35Gx6634Z0 (caractères non hexadécimaux)</span></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">2</div>Checksum EIP-55</div>
+      <p class="body-p">L'EIP-55 ajoute une couche de détection d'erreur en capitalisant certaines lettres de l'adresse selon son hash. Résultat : une adresse checksumée mixte-casse est pratiquement impossible à corrompre par une faute de frappe sans être détectée.</p>
+
+      <div class="algo-flow">
+        <div class="algo-step"><div class="algo-box">Adresse</div><div class="algo-sub">en minuscules</div></div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step"><div class="algo-box">Keccak-256</div><div class="algo-sub">du texte hex</div></div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step"><div class="algo-box">Pour chaque char</div><div class="algo-sub">nibble ≥ 8 → majuscule</div></div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step"><div class="algo-box">Adresse EIP-55</div><div class="algo-sub">checksumée</div></div>
+      </div>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Coller l'adresse dans le second champ</div>
+          <div class="step-item-desc">Peu importe si elle est en minuscules, majuscules ou mixte — l'algorithme travaille toujours sur la version minuscule.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Cliquer "Appliquer EIP-55"</div>
+          <div class="step-item-desc">L'adresse s'affiche dans la zone de sortie avec la capitalisation correcte. Copiez-la directement dans votre code.</div>
+        </div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">3</div>Générateur d'adresses de test</div>
+      <p class="body-p">Entrez un nombre (1 à 20) dans le champ numérique et cliquez <strong>Générer</strong>. <br> Des adresses aléatoires checksumées apparaissent, avec bouton de copie individuel. <br> Utile pour remplir rapidement un fichier de fixtures, tester un contrat avec plusieurs participants fictifs ou préparer des démonstrations.</p>
+
+      <div class="callout callout-error">
+        <strong>🚨 ATTENTION :</strong> <br> Ces adresses sont générées aléatoirement côté client SANS clé privée associée. <br> Elles sont <em>purement pédagogiques</em>. Ne jamais envoyer de fonds réels vers ces adresses <br> — ils seraient définitivement perdus. <br> En production, utilisez un wallet déterministe (HD wallet) avec une graine sécurisée.
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">4</div>Format court</div>
+      <p class="body-p">Copiez une adresse complète dans le quatrième bloc et cliquez — l'outil produit la version tronquée <code>0x1234...abcd</code> souvent utilisée dans les interfaces utilisateur pour économiser l'espace. <br> Cette abréviation est une convention d'affichage, jamais utilisée dans le code.</p>
+
+      <div class="callout callout-tip">
+        <strong>💡 Bonne pratique :</strong> <br> Toujours stocker et traiter les adresses en format EIP-55 checksumé dans vos projets. <br> La plupart des bibliothèques (ethers.js, web3.js) refusent ou avertissent pour les adresses non-checksumées. <br> Cela évite les bugs silencieux.
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 4 · CALCULATEUR GAS
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-4">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-fire"></i></div>
+        <div>
+          <span class="tool-num">Outil 04</span>
+          <div class="tool-name">Calculateur de Gas</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Le <strong>gas</strong> est l'unité de mesure du travail computationnel sur l'EVM. <br> Chaque opération coûte un nombre fixe de gas (défini dans le Yellow Paper). <br> Comprendre et anticiper les frais est essentiel pour développer des contrats économiques et ne pas surprendre vos utilisateurs.</p>
+
+      <div class="callout callout-info">
+        <strong>📐 Formule de base :</strong><br>
+        <code>Frais totaux = Gas utilisé × Prix du gas (Gwei)</code><br>
+        <code>En ETH = (Gas × Prix Gwei) / 1 000 000 000</code><br>
+        <code>En USD = ETH × Prix ETH</code>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">▶</div>Utilisation pas à pas</div>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Régler le prix du gas (Gwei)</div>
+          <div class="step-item-desc">Faites glisser le curseur de 1 à 500 Gwei. La valeur actuelle s'affiche en temps réel au-dessus. La barre de progression change de couleur : vert (bon marché) → orange (normal) → rouge (congestion réseau). En pratique, vérifiez <em>gas.ethereum.org</em> pour le prix en temps réel.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Choisir le type de transaction</div>
+          <div class="step-item-desc">Sélectionnez dans la liste déroulante. Chaque type a une limite gas typique prédéfinie basée sur les moyennes du réseau Ethereum mainnet. Vous pouvez aussi choisir "Personnalisé" pour entrer n'importe quelle valeur.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">03</span> Ajuster le prix de l'ETH</div>
+          <div class="step-item-desc">Modifiez le champ "Prix ETH (USD)" pour refléter le cours actuel. Tous les calculs se mettent à jour instantanément.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">04</span> Lire les résultats</div>
+          <div class="step-item-desc">Trois blocs affichent le coût en Gwei total, en ETH et en USD. Le comparatif de vitesses montre les 4 niveaux de priorité avec leurs tarifs et délais estimés.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">05</span> Comparer les types de transactions</div>
+          <div class="step-item-desc">Le tableau du bas affiche en un coup d'œil le coût de 6 opérations courantes au prix de gas actuel — utile pour choisir le bon moment pour déployer.</div>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Type de Transaction</th><th>Gas typique</th><th>Explication</th></tr></thead>
+        <tbody>
+          <tr><td>Transfert ETH</td><td>21 000</td><td>Coût minimal fixé par l'EIP-2. Aucune donnée, pas de contrat.</td></tr>
+          <tr><td>Transfert ERC-20</td><td>~45 000</td><td>Appel <code>transfer()</code> sur un contrat. Lecture + écriture de storage.</td></tr>
+          <tr><td>Approbation ERC-20</td><td>~65 000</td><td><code>approve()</code> modifie un mapping <code>allowance</code> en storage.</td></tr>
+          <tr><td>Swap Uniswap v2</td><td>~150 000</td><td>Plusieurs appels de contrats, calculs de courbe, transferts croisés.</td></tr>
+          <tr><td>Déploiement contrat</td><td>~300 000+</td><td>Dépend de la taille du bytecode. Le deployer paie l'initialisation.</td></tr>
+          <tr><td>Mint NFT (ERC-721)</td><td>~80 000–200 000</td><td>Écriture d'owner, tokenURI, event Transfer. Variable selon le contrat.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-warn">
+        <strong>⚠ Gas limit vs Gas used :</strong> <br> La <em>gas limit</em> est le maximum que vous autorisez à consommer. <br> Le <em>gas used</em> est ce qui est réellement consommé. <br> Si la transaction échoue (<em>revert</em>), tout le gas dépensé jusqu'au revert est perdu — mais pas celui non consommé. <br> Ne mettez jamais une limit trop basse.
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>💡 EIP-1559 (post-London) :</strong> <br> Depuis 2021, Ethereum utilise un système de <em>base fee</em> (brûlée) + <em>priority fee</em> (pour le validateur). <br> Le prix total = baseFee + maxPriorityFeePerGas. <br> Ce calculateur utilise le modèle simplifié pour l'enseignement.
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 5 · ENCODAGE
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-5">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-code"></i></div>
+        <div>
+          <span class="tool-num">Outil 05</span>
+          <div class="tool-name">Encodage / Décodage</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Les données dans une blockchain ne sont jamais stockées "telles quelles". <br> Tout est converti en représentations binaires standardisées : hexadécimal, Base64, ABI encoding. <br> Comprendre ces transformations est indispensable pour déboguer des transactions et lire des données brutes de contrats.</p>
+
+      <div class="step-title"><div class="step-num-badge">1</div>Encodeur / Décodeur (4 modes)</div>
+
+      <p class="body-p">Sélectionnez un onglet en haut du module pour choisir le mode d'encodage, puis utilisez les boutons <strong>Encoder</strong> ou <strong>Décoder</strong> :</p>
+
+      <table class="data-table">
+        <thead><tr><th>Mode</th><th>Encoder (→)</th><th>Décoder (←)</th><th>Cas d'usage blockchain</th></tr></thead>
+        <tbody>
+          <tr><td>HEX</td><td>Texte UTF-8 → chaîne hexadécimale</td><td>Hex → texte UTF-8</td><td>Lire les <code>bytes</code> et <code>string</code> dans les événements d'un contrat</td></tr>
+          <tr><td>BASE64</td><td>Texte → Base64 URL-safe</td><td>Base64 → texte original</td><td>Décoder les métadonnées NFT (<code>data:application/json;base64,...</code>)</td></tr>
+          <tr><td>UTF-8 Hex</td><td>Texte → hex avec préfixe <code>0x</code></td><td>Hex <code>0x</code> → texte</td><td>Passer des chaînes comme paramètres de transactions</td></tr>
+          <tr><td>RLP (simplifié)</td><td>Texte → représentation RLP</td><td>—</td><td>Comprendre l'encodage des transactions Ethereum brutes</td></tr>
+        </tbody>
+      </table>
+
+      <div class="step-title"><div class="step-num-badge">2</div>Convertisseur numérique (dec / hex / bin / oct)</div>
+
+      <p class="body-p">Entrez un nombre décimal dans le champ du panneau de droite. Les représentations en hexadécimal, binaire et octal se mettent à jour instantanément. Essentiel pour travailler avec les opcodes EVM, les masques de bits Solidity ou les valeurs de registre.</p>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-calculator"></i> Exemple — Convertir 255</div>
+        <div class="example-row"><span class="ex-key">DÉCIMAL :</span><span class="ex-val white">255</span></div>
+        <div class="example-row"><span class="ex-key">HEX :</span><span class="ex-val gold">0xFF</span></div>
+        <div class="example-row"><span class="ex-key">BINAIRE :</span><span class="ex-val">11111111 (tous les bits à 1 sur 1 octet)</span></div>
+        <div class="example-row"><span class="ex-key">OCTAL :</span><span class="ex-val green">0o377</span></div>
+        <div class="example-row"><span class="ex-key">USAGE SOLIDITY :</span><span class="ex-val pink">type(uint8).max = 255 = 0xFF</span></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">3</div>Générateur de Calldata Ethereum</div>
+
+      <p class="body-p">Le calldata est la donnée brute envoyée à un contrat lors d'un appel de fonction. Il est composé du <strong>sélecteur (4 octets)</strong> suivi des paramètres encodés en ABI (32 octets chacun).</p>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Entrer le sélecteur de fonction</div>
+          <div class="step-item-desc">Collez les 4 premiers octets du hash Keccak-256 de la signature (ex. : <code>0xa9059cbb</code> pour <code>transfer(address,uint256)</code>). Vous pouvez calculer ce sélecteur depuis l'outil Hash ou l'outil ABI.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Entrer les paramètres (un par ligne)</div>
+          <div class="step-item-desc">Chaque ligne = un paramètre. Les adresses (commençant par <code>0x</code>, 42 chars) sont padées à gauche sur 32 octets. Les entiers sont convertis en BigInt puis encodés. Exemples :<br>
+          <code>0x742d35Cc6634C0532925a3b8D4C9C2e8f3e02B4A</code><br>
+          <code>1000000000000000000</code> (= 1 ETH en Wei)</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">03</span> Cliquer "Générer Calldata"</div>
+          <div class="step-item-desc">Le calldata complet s'affiche avec le préfixe <code>0x</code>. C'est exactement la valeur à passer dans le champ <code>data</code> d'une transaction Ethereum brute ou dans votre script ethers.js.</div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-terminal"></i> Calldata d'un transfer ERC-20</div>
+        <div class="example-row"><span class="ex-key">SÉLECTEUR :</span><span class="ex-val gold">0xa9059cbb</span></div>
+        <div class="example-row"><span class="ex-key">PARAM 1 (to) :</span><span class="ex-val white">0x742d35Cc6634C0532925a3b8D4C9C2e8f3e02B4A</span></div>
+        <div class="example-row"><span class="ex-key">PARAM 2 (amount) :</span><span class="ex-val white">1000000000000000000</span></div>
+        <div class="example-row"><span class="ex-key">CALLDATA :</span><span class="ex-val green" style="font-size:0.68rem;">0xa9059cbb000000000000000000000000742d35cc6634c0532925a3b8d4c9c2e8f3e02b4a0000000000000000000000000000000000000000000000000de0b6b3a7640000</span></div>
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>💡 Pour décoder du calldata inconnu :</strong> <br> Les 4 premiers octets après <code>0x</code> = sélecteur de fonction. <br> Vous pouvez le rechercher sur <em>4byte.directory</em> pour trouver la signature originale. <br> Les octets suivants sont les paramètres ABI-encodés, chaque bloc de 32 octets = un paramètre.
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 6 · MERKLE TREE
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-6">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-project-diagram"></i></div>
+        <div>
+          <span class="tool-num">Outil 06</span>
+          <div class="tool-name">Merkle Tree Visualiseur</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Un <strong>arbre de Merkle</strong> est une structure de données où chaque nœud parent contient le hash de ses deux enfants. La <em>racine de Merkle</em> (Merkle Root) résume mathématiquement <em>toutes</em> les données de l'arbre en un seul hash de 32 octets. C'est ainsi que Bitcoin stocke les transactions dans ses blocs, et Ethereum dans ses receipts.</p>
+
+      <div class="algo-flow" style="flex-wrap:wrap;gap:8px;">
+        <div class="algo-step"><div class="algo-box">Feuilles brutes</div><div class="algo-sub">"alice", "bob"…</div></div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step"><div class="algo-box">Hash(feuille)</div><div class="algo-sub">Keccak-256 de chaque</div></div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step"><div class="algo-box">Hash(H1 + H2)</div><div class="algo-sub">Nœuds intermédiaires</div></div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step"><div class="algo-box">Merkle Root</div><div class="algo-sub">Hash final unique</div></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">▶</div>Construire un arbre</div>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Saisir les feuilles</div>
+          <div class="step-item-desc">Dans le textarea, entrez vos données, une par ligne (minimum 2). Les feuilles peuvent être des adresses, des noms, des transactions, ou n'importe quelle donnée. Pour tester rapidement, cliquez sur le bouton <strong>Exemple</strong> qui charge 6 participants prédéfinis.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Cliquer "Construire"</div>
+          <div class="step-item-desc">L'algorithme : (1) hash chaque feuille avec Keccak-256, (2) groupe les hashes par paires, (3) hash chaque paire pour former le niveau suivant, (4) répète jusqu'à la racine. Si un niveau a un nombre impair de nœuds, le dernier est dupliqué.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">03</span> Lire la Merkle Root</div>
+          <div class="step-item-desc">La racine s'affiche avec le préfixe <code>0x</code>. C'est le hash que vous stockeriez dans un smart contract pour permettre des preuves d'inclusion (airdrops, whitelists).</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">04</span> Analyser la visualisation Canvas</div>
+          <div class="step-item-desc">L'arbre s'affiche sur le canvas : les feuilles (bas) en vert, les niveaux intermédiaires en dégradé, la racine (haut) en or. Chaque nœud montre les 4 premiers caractères de son hash. Survolez un nœud pour voir son hash complet.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">05</span> Vérifier l'inclusion d'une feuille</div>
+          <div class="step-item-desc">Dans le bloc "Vérification de preuve", tapez le nom exact d'une feuille et cliquez. L'outil confirme si cette valeur est bien dans l'arbre — c'est le principe de la Merkle Proof.</div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-sitemap"></i> Cas d'usage réel — Airdrop ERC-20 avec Merkle</div>
+        <div class="example-row"><span class="ex-key">PROBLÈME :</span><span class="ex-val white">Distribuer des tokens à 10 000 adresses sans stocker toutes les adresses en on-chain (trop coûteux)</span></div>
+        <div class="example-row"><span class="ex-key">SOLUTION :</span><span class="ex-val green">Construire un Merkle Tree des 10 000 adresses hors-chaîne. Stocker uniquement la Merkle Root dans le contrat (32 octets = ~1 SSTORE = ~20 000 gas)</span></div>
+        <div class="example-row"><span class="ex-key">CLAIM :</span><span class="ex-val gold">Chaque utilisateur fournit sa Merkle Proof (chemin de hashes). Le contrat vérifie en O(log n) opérations.</span></div>
+        <div class="example-row"><span class="ex-key">EXEMPLES :</span><span class="ex-val pink">Uniswap UNI airdrop, ENS airdrop, Optimism OP airdrop</span></div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>📐 Complexité :</strong> <br> Pour N feuilles, l'arbre a ⌈log₂(N)⌉ niveaux. Une preuve d'inclusion ne nécessite que log₂(N) hashes — pour 1 000 000 de feuilles, une preuve ne fait que 20 hashes (20 × 32 octets = 640 octets). <br> Extraordinairement efficace.
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>⚠ Ordre des feuilles :</strong> <br> L'ordre dans lequel vous entrez les feuilles affecte la racine. <br> <code>hash(alice, bob)</code> ≠ <code>hash(bob, alice)</code>. <br> Pour des preuves reproductibles, triez toujours les hashes des feuilles avant de construire l'arbre (standard OpenZeppelin MerkleProof).
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 7 · ABI ANALYZER
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-7">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-file-code"></i></div>
+        <div>
+          <span class="tool-num">Outil 07</span>
+          <div class="tool-name">ABI Analyzer</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">L'<strong>ABI (Application Binary Interface)</strong> est le "contrat d'interface" d'un smart contract : il décrit toutes ses fonctions, leurs paramètres, leurs valeurs de retour et leurs événements. Sans ABI, il est impossible d'interagir correctement avec un contrat depuis JavaScript ou une autre application.</p>
+
+      <div class="step-title"><div class="step-num-badge">1</div>Analyser un ABI personnalisé</div>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Obtenir l'ABI de votre contrat</div>
+          <div class="step-item-desc">Lors de la compilation Solidity (Remix, Hardhat, Foundry), le fichier JSON de build contient le champ <code>"abi"</code>. Copiez le tableau JSON complet — il ressemble à : <code>[{"type":"function","name":"...",...}, ...]</code></div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Coller dans le textarea</div>
+          <div class="step-item-desc">Collez le tableau JSON ABI dans la zone de texte. Le contenu peut être compressé sur une ligne ou indenté — le parser JSON de l'outil s'en charge.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">03</span> Cliquer "Analyser"</div>
+          <div class="step-item-desc">L'outil parse le JSON et affiche pour chaque entrée : type (function/event/error), nom, paramètres d'entrée/sortie avec leurs types, et la mutabilité (<code>view</code>, <code>pure</code>, <code>nonpayable</code>, <code>payable</code>).</div>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Type</th><th>Signification</th><th>Coût gas ?</th></tr></thead>
+        <tbody>
+          <tr><td><code>view</code></td><td>Lit le state, ne le modifie pas. Appel gratuit hors-chaîne.</td><td>Non (si appel local)</td></tr>
+          <tr><td><code>pure</code></td><td>Ni lecture ni écriture du state. Calcul pur.</td><td>Non (si appel local)</td></tr>
+          <tr><td><code>nonpayable</code></td><td>Modifie le state. N'accepte pas d'ETH.</td><td>Oui</td></tr>
+          <tr><td><code>payable</code></td><td>Modifie le state. Accepte de l'ETH avec <code>msg.value</code>.</td><td>Oui</td></tr>
+        </tbody>
+      </table>
+
+      <div class="step-title"><div class="step-num-badge">2</div>ABI standards pré-chargés</div>
+
+      <p class="body-p">Les boutons <strong>ERC-20</strong> et <strong>ERC-721</strong> chargent automatiquement les ABI standards complets. Idéal pour tester rapidement l'outil ou rappeler les interfaces de ces standards fondamentaux.</p>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-list"></i> Fonctions ERC-20 chargées automatiquement</div>
+        <div class="example-row"><span class="ex-key">totalSupply()</span><span class="ex-val green">view → uint256</span></div>
+        <div class="example-row"><span class="ex-key">balanceOf(address)</span><span class="ex-val green">view → uint256</span></div>
+        <div class="example-row"><span class="ex-key">transfer(address, uint256)</span><span class="ex-val gold">nonpayable → bool</span></div>
+        <div class="example-row"><span class="ex-key">approve(address, uint256)</span><span class="ex-val gold">nonpayable → bool</span></div>
+        <div class="example-row"><span class="ex-key">transferFrom(address, address, uint256)</span><span class="ex-val gold">nonpayable → bool</span></div>
+        <div class="example-row"><span class="ex-key">event Transfer(address, address, uint256)</span><span class="ex-val pink">EVENT</span></div>
+        <div class="example-row"><span class="ex-key">event Approval(address, address, uint256)</span><span class="ex-val pink">EVENT</span></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">3</div>Calculateur de sélecteur de fonction</div>
+
+      <p class="body-p">En bas du panneau, entrez une <strong>signature de fonction</strong> au format exact Solidity (sans espaces entre les types) et cliquez. L'outil calcule le sélecteur 4 octets = Keccak-256 de la signature, tronqué aux 4 premiers octets.</p>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-fingerprint"></i> Exemples de sélecteurs</div>
+        <div class="example-row"><span class="ex-key">transfer(address,uint256)</span><span class="ex-val gold">→ 0xa9059cbb</span></div>
+        <div class="example-row"><span class="ex-key">approve(address,uint256)</span><span class="ex-val gold">→ 0x095ea7b3</span></div>
+        <div class="example-row"><span class="ex-key">balanceOf(address)</span><span class="ex-val gold">→ 0x70a08231</span></div>
+        <div class="example-row"><span class="ex-key">ownerOf(uint256)</span><span class="ex-val gold">→ 0x6352211e</span></div>
+        <div class="example-row"><span class="ex-key">mint(address,uint256)</span><span class="ex-val gold">→ 0x40c10f19</span></div>
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>💡 Signature exacte obligatoire :</strong> <br> Le type doit être exact et sans espace : <code>uint256</code> (pas <code>uint</code>), <code>address</code> (pas <code>Address</code>). <br> Les noms de paramètres ne sont <em>pas</em> inclus dans la signature. <br> <code>transfer(address to, uint256 amount)</code> est faux — il faut <code>transfer(address,uint256)</code>.
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 8 · TIMESTAMP
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-8">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-clock"></i></div>
+        <div>
+          <span class="tool-num">Outil 08</span>
+          <div class="tool-name">Timestamp Unix</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Dans une blockchain, le temps est mesuré en <strong>secondes depuis le 1er janvier 1970 00:00:00 UTC</strong> (epoch Unix). En Solidity, <code>block.timestamp</code> retourne cette valeur. Chaque bloc a un timestamp légèrement supérieur au précédent.</p>
+
+      <div class="step-title"><div class="step-num-badge">1</div>Timestamp actuel en temps réel</div>
+
+      <p class="body-p">Le grand affichage numérique se met à jour toutes les secondes. C'est la valeur que retournerait <code>block.timestamp</code> si un bloc était miné à cet instant. Le bouton <strong>Copier TS</strong> copie la valeur immédiate dans le presse-papiers.</p>
+
+      <div class="callout callout-info">
+        <strong>📐 Repères utiles :</strong><br>
+        • 1 700 000 000 = 14 novembre 2023 (passé)<br>
+        • 1 800 000 000 = 14 septembre 2027 (futur)<br>
+        • 2 000 000 000 = 18 mai 2033 (futur lointain)<br>
+        Les timestamps sont des <code>uint256</code> en Solidity — aucun risque d'overflow avant des milliards d'années.
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">2</div>Convertir un timestamp en date lisible</div>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">01</span> Entrer le timestamp Unix</div>
+          <div class="step-item-desc">Copiez un timestamp depuis votre code Solidity, un explorateur de blocs (Etherscan), ou une transaction. Entrez-le dans le champ "Timestamp Unix".</div>
+        </div>
+        <div class="step-item">
+          <div class="step-item-title"><span class="step-n">02</span> Cliquer "Convertir"</div>
+          <div class="step-item-desc">La date s'affiche en français avec le fuseau horaire Europe/Paris. Exemple : <code>1700000000</code> → <em>14 novembre 2023 à 23:13:20 (Paris)</em></div>
+        </div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">3</div>Convertir une date en timestamp</div>
+
+      <p class="body-p">Le sélecteur de date/heure (<code>&lt;input type="datetime-local"&gt;</code>) est pré-rempli avec l'instant actuel. Modifiez la date et cliquez <strong>Convertir</strong>. Le timestamp Unix correspondant s'affiche. Copiez-le directement dans votre script de déploiement pour définir des deadlines, des lockups ou des fenêtres de vote.</p>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-calendar"></i> Exemples d'usage en smart contract</div>
+        <div class="example-row"><span class="ex-key">Lockup 1 an :</span><span class="ex-val white"><code>block.timestamp + 365 days</code> — mais calculez d'abord avec cet outil pour vérifier</span></div>
+        <div class="example-row"><span class="ex-key">Vesting cliff :</span><span class="ex-val gold">Timestamp de fin de cliff = date de départ + durée. Utilisez l'outil pour convertir votre date-cible.</span></div>
+        <div class="example-row"><span class="ex-key">Auction deadline :</span><span class="ex-val green">Convertissez la date/heure de fin de vente aux enchères en timestamp pour le constructeur du contrat.</span></div>
+        <div class="example-row"><span class="ex-key">Test Foundry :</span><span class="ex-val pink"><code>vm.warp(1700000000)</code> — warper le temps de la VM à ce timestamp précis.</span></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">4</div>Calculateur de blocs</div>
+
+      <p class="body-p">Entrez un nombre de blocs dans le dernier champ. L'outil calcule la durée estimée en heures/minutes/secondes, basée sur la cadence moyenne d'Ethereum (12 secondes par bloc post-merge). La table de référence rappelle les cadences des principales blockchains.</p>
+
+      <table class="data-table">
+        <thead><tr><th>Blockchain</th><th>Temps par bloc</th><th>Blocs/jour</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Ethereum (post-Merge)</td><td>~12 secondes</td><td>~7 200</td><td>Proof of Stake, très stable</td></tr>
+          <tr><td>BNB Smart Chain</td><td>~3 secondes</td><td>~28 800</td><td>PoSA, 21 validateurs</td></tr>
+          <tr><td>Polygon PoS</td><td>~2 secondes</td><td>~43 200</td><td>Bor blocks</td></tr>
+          <tr><td>Arbitrum</td><td>~0.25 secondes</td><td>~345 600</td><td>L2, blocs très fréquents</td></tr>
+          <tr><td>Bitcoin</td><td>~10 minutes</td><td>~144</td><td>Proof of Work, variable</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-warn">
+        <strong>⚠ Manipulation du timestamp :</strong> <br> Les validateurs peuvent légèrement manipuler <code>block. <br>timestamp</code> (±15 secondes environ). <br> Ne jamais utiliser <code>block.timestamp</code> comme source d'aléatoire ou pour des décisions critiques à la seconde près. <br> Préférez un oracle comme Chainlink VRF pour l'aléatoire.
+      </div>
+    </div>
+
+    <hr class="section-hr">
+
+    <!-- ═══════════════════════════════════
+         OUTIL 9 · BINAIRE
+    ════════════════════════════════════ -->
+    <div class="tool-section" id="tool-9">
+      <div class="tool-header">
+        <div class="tool-icon-wrap"><i class="fa fa-microchip"></i></div>
+        <div>
+          <span class="tool-num">Outil 09</span>
+          <div class="tool-name">Opérations Binaires & Bitwise</div>
+        </div>
+      </div>
+
+      <p class="tool-intro">Les <strong>opérations bit à bit</strong> (bitwise) sont une technique avancée d'optimisation gas en Solidity : stocker plusieurs valeurs booléennes dans un seul <code>uint256</code>, créer des masques de permissions, ou effectuer des calculs arithmétiques rapides. Cet outil vous permet d'expérimenter visuellement.</p>
+
+      <div class="step-title"><div class="step-num-badge">1</div>Calculateur d'opérations bitwise</div>
+
+      <p class="body-p">Entrez deux nombres décimaux dans les champs A et B. Les résultats de toutes les opérations se mettent à jour instantanément en décimal et en binaire :</p>
+
+      <table class="data-table">
+        <thead><tr><th>Opération</th><th>Symbole JS/Solidity</th><th>Fonctionnement</th><th>Usage blockchain</th></tr></thead>
+        <tbody>
+          <tr><td>AND</td><td><code>a &amp; b</code></td><td>1 uniquement si les deux bits sont 1</td><td>Extraire un champ d'un packed storage, vérifier des flags</td></tr>
+          <tr><td>OR</td><td><code>a | b</code></td><td>1 si au moins un bit est 1</td><td>Activer un flag, combiner des permissions</td></tr>
+          <tr><td>XOR</td><td><code>a ^ b</code></td><td>1 uniquement si les bits sont différents</td><td>Détecter des changements, chiffrement simple</td></tr>
+          <tr><td>NOT</td><td><code>~a</code></td><td>Inverse tous les bits</td><td>Créer un masque inverse, désactiver des flags</td></tr>
+          <tr><td>LEFT SHIFT</td><td><code>a &lt;&lt; 1</code></td><td>Déplace tous les bits vers la gauche</td><td>Multiplication par 2ⁿ (gas-efficient)</td></tr>
+          <tr><td>RIGHT SHIFT</td><td><code>a &gt;&gt; 1</code></td><td>Déplace tous les bits vers la droite</td><td>Division entière par 2ⁿ (gas-efficient)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-toggle-on"></i> Exemple — Système de permissions avec bits</div>
+        <div class="example-row"><span class="ex-key">BIT 0 :</span><span class="ex-val white">Droit de lire (0001 = 1)</span></div>
+        <div class="example-row"><span class="ex-key">BIT 1 :</span><span class="ex-val white">Droit d'écrire (0010 = 2)</span></div>
+        <div class="example-row"><span class="ex-key">BIT 2 :</span><span class="ex-val white">Droit de supprimer (0100 = 4)</span></div>
+        <div class="example-row"><span class="ex-key">BIT 3 :</span><span class="ex-val white">Droit d'admin (1000 = 8)</span></div>
+        <div class="example-row"><span class="ex-key">Testez A=5, B=3 :</span><span class="ex-val gold">A=0101, B=0011. A&B=0001 (a-t-il les droits de B ?)</span></div>
+        <div class="example-row"><span class="ex-key">A | B :</span><span class="ex-val green">0111 = 7 (union des permissions)</span></div>
+        <div class="example-row"><span class="ex-key">A ^ B :</span><span class="ex-val pink">0110 = 6 (permissions exclusives)</span></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">2</div>Visualiseur de bits</div>
+
+      <p class="body-p">Entrez un entier de 0 à 255. Les 8 cases représentent visuellement les 8 bits : case allumée (colorée) = bit à 1, case éteinte = bit à 0. La valeur de puissance de 2 correspondante est affichée sous chaque case. Cliquez mentalement pour comprendre quelles sommes composent votre nombre.</p>
+
+      <div class="example-box">
+        <div class="example-label"><i class="fa fa-lightbulb"></i> Quelques valeurs remarquables à tester</div>
+        <div class="example-row"><span class="ex-key">0</span><span class="ex-val">00000000 — tous les bits à zéro</span></div>
+        <div class="example-row"><span class="ex-key">255</span><span class="ex-val gold">11111111 — type(uint8).max — tous les bits actifs</span></div>
+        <div class="example-row"><span class="ex-key">170</span><span class="ex-val">10101010 — alternance parfaite</span></div>
+        <div class="example-row"><span class="ex-key">85</span><span class="ex-val green">01010101 — alternance inverse. 170 XOR 85 = 255 !</span></div>
+        <div class="example-row"><span class="ex-key">128</span><span class="ex-val pink">10000000 — seul le bit de poids fort est actif</span></div>
+        <div class="example-row"><span class="ex-key">1</span><span class="ex-val">00000001 — seul le bit de poids faible est actif</span></div>
+      </div>
+
+      <div class="step-title"><div class="step-num-badge">3</div>Tableau des types Solidity</div>
+
+      <p class="body-p">Le panneau "Tailles de données Solidity" montre chaque type avec sa taille en bits et une barre de progression proportionnelle à <code>uint256</code> (référence max). Indispensable pour optimiser le <strong>storage packing</strong> : en Solidity, plusieurs variables de taille totale ≤ 256 bits peuvent tenir dans un seul slot de storage (économie significative de gas).</p>
+
+      <div class="callout callout-tip">
+        <strong>💡 Storage packing en Solidity :</strong> Un slot EVM = 256 bits. Si vous déclarez dans cet ordre : <code>uint128 a; uint128 b;</code>, Solidity les pack dans un seul slot (économie : 1 SSTORE = ~20 000 gas). Si vous déclarez <code>uint128 a; uint256 c; uint128 b;</code>, <em>a</em> et <em>b</em> seront dans des slots séparés — 3 slots au lieu de 2. L'ordre des déclarations compte !
+      </div>
+
+      <div class="callout callout-info">
+        <strong>📐 Multiplication/division rapide par shift :</strong><br>
+        <code>x &lt;&lt; n</code> = x × 2ⁿ (ex. : <code>1 &lt;&lt; 3</code> = 8)<br>
+        <code>x &gt;&gt; n</code> = x ÷ 2ⁿ (division entière)<br>
+        Ces opérations coûtent 3 gas (opcode SHL/SHR) contre 5 gas pour MUL/DIV. Gain modeste mais réel sur des loops intensives.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         CONCLUSION
+    ════════════════════════════════════ -->
+    <div class="conclusion-band" style="margin-left:-4rem;margin-right:-4rem;padding:4rem;">
+      <div style="position:relative;z-index:1;max-width:700px;">
+        <span style="font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:4px;color:var(--teal-lt);display:block;margin-bottom:1.5rem;">CONCLUSION</span>
+
+        <h2 style="font-family:var(--ff-display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:#fff;margin-bottom:1.5rem;line-height:1.2;">
+          Neuf outils.<br>Une seule page.<br><span style="color:var(--teal-lt);">Toute la profondeur de la blockchain.</span>
+        </h2>
+
+        <p style="font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.85;margin-bottom:1.2rem;">
+          Ce guide vous a présenté chaque outil dans le détail de son fonctionnement. <br> Mais la vraie maîtrise vient de la <strong style="color:rgba(255,255,255,0.9);">pratique combinée</strong> : <br> générez un hash Keccak-256 dans le module Hash, retrouvez-le comme sélecteur dans l'ABI Analyzer, encodez-le en calldata dans le module Encodage, estimez le coût de l'appel dans le Calculateur Gas, et vérifiez que le timestamp de votre deadline est correct avant de déployer.
+        </p>
+
+        <p style="font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.85;margin-bottom:1.2rem;">
+          Ces outils sont le reflet de ce que font concrètement les développeurs blockchain dans leur quotidien — avant d'ouvrir Remix, avant d'écrire une ligne de Solidity, avant d'envoyer une transaction sur mainnet. <br> Ils réduisent les erreurs, accélèrent le débogage et approfondissent la compréhension.
+        </p>
+
+        <p style="font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.85;margin-bottom:2.5rem;">
+          Gardez cette page ouverte dans un onglet. <br> Elle sera votre compagnon de développement tout au long de votre formation à MODE 83 — et bien au-delà.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);">
+          <div>
+            <span style="font-family:var(--ff-display);font-size:1.6rem;font-weight:800;color:var(--teal-lt);display:block;">Jean-Claude Lugo</span>
+            <span style="font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:3px;color:var(--teal-lt);opacity:0.5;">FORMATEUR · MÉDIATEUR NUMÉRIQUE · MODE 83</span>
+          </div>
+            <div style="margin-left:auto;font-family:var(--ff-mono);font-size:0.7rem;color:var(--paper-dark); align-self:flex-end;letter-spacing:2px;">
+                <span id="sigMonthYear"></span>   
+           </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /main-wrap -->
+
+<script>
+// ── SCROLL PROGRESS ──
+const pb = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  pb.style.transform = `scaleX(${window.scrollY / total})`;
+});
+
+// ── SIDEBAR ACTIVE LINK ──
+const sections = document.querySelectorAll('.tool-section');
+const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const active = document.querySelector(`.sidebar-nav a[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-10% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// ── SMOOTH ANCHOR ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+
+<script>
+document.getElementById("sigMonthYear").textContent =
+new Date().toLocaleDateString("fr-FR",{month:"long",year:"numeric"}).toUpperCase();
+</script>
+</body>
+</html>
